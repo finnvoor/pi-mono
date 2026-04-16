@@ -4169,6 +4169,13 @@ export class InteractiveMode {
 			}
 			this.ui.setShowHardwareCursor(this.settingsManager.getShowHardwareCursor());
 			this.ui.setClearOnShrink(this.settingsManager.getClearOnShrink());
+			const enabledModelPatterns = this.settingsManager.getEnabledModels();
+			this.session.setScopedModels(
+				enabledModelPatterns && enabledModelPatterns.length > 0
+					? await resolveModelScope(enabledModelPatterns, this.session.modelRegistry)
+					: [],
+			);
+			await this.updateAvailableProviderCount();
 			this.setupAutocomplete(this.fdPath);
 			const runner = this.session.extensionRunner;
 			if (runner) {
